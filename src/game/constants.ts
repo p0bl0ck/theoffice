@@ -17,14 +17,8 @@ export const TILE = {
 // Walkable tile indices
 export const WALKABLE_TILES = new Set<number>([TILE.FLOOR, TILE.FLOOR_ALT]);
 
-// Camera
-export const CAMERA_MIN_ZOOM = 0.5;
-export const CAMERA_MAX_ZOOM = 2.0;
-export const CAMERA_ZOOM_STEP = 0.1;
-
 // Character
 export const CHARACTER_SPEED = 150; // pixels per second (used to calc tween duration)
-export const CHARACTER_RADIUS = 10;
 
 // Colors
 export const COLORS = {
@@ -38,6 +32,4 @@ export const COLORS = {
   DESK: 0xc4956a,
   DESK_SHADOW: 0xa47550,
   DESK_TOP: 0xd4a57a,
-  CHARACTER: 0x44cc88,
-  CHARACTER_OUTLINE: 0x228866,
 } as const;

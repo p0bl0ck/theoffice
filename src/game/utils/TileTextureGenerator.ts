@@ -3,8 +3,10 @@ import {
   TILE_WIDTH,
   TILE_HEIGHT,
   COLORS,
-  CHARACTER_RADIUS,
 } from "../constants";
+import { createLogger } from "./Logger";
+
+const log = createLogger("TextureGen");
 
 /**
  * Draws an isometric diamond (top face) at the given offset.
@@ -97,33 +99,7 @@ export function generateTileTextures(scene: Phaser.Scene): void {
   for (let i = 0; i < 4; i++) {
     tex.add(i, 0, i * TILE_WIDTH, 0, TILE_WIDTH, frameH);
   }
+
+  log.info("Tile texture strip generated", { width: TILE_WIDTH * 4, height: frameH, frames: 4 });
 }
 
-/**
- * Generates a simple circle texture for the character.
- */
-export function generateCharacterTexture(scene: Phaser.Scene): void {
-  const size = CHARACTER_RADIUS * 2 + 4;
-  const cx = size / 2;
-  const cy = size / 2;
-  const gfx = scene.add.graphics();
-
-  // Shadow ellipse
-  gfx.fillStyle(0x000000, 0.3);
-  gfx.fillEllipse(cx, cy + 4, CHARACTER_RADIUS * 2, CHARACTER_RADIUS);
-
-  // Body circle
-  gfx.fillStyle(COLORS.CHARACTER);
-  gfx.fillCircle(cx, cy - 2, CHARACTER_RADIUS);
-
-  // Outline
-  gfx.lineStyle(2, COLORS.CHARACTER_OUTLINE);
-  gfx.strokeCircle(cx, cy - 2, CHARACTER_RADIUS);
-
-  // Highlight
-  gfx.fillStyle(0xffffff, 0.3);
-  gfx.fillCircle(cx - 3, cy - 6, 4);
-
-  gfx.generateTexture("character", size, size);
-  gfx.destroy();
-}
